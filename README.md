@@ -1,58 +1,51 @@
-[![🇺🇸 English](https://img.shields.io/badge/Language-English-blue?style=for-the-badge&logo=Google%20Translate)](README-EN.md)
+[![🇻🇳 Tiếng Việt](https://img.shields.io/badge/Ngôn_ngữ-Tiếng_Việt-red?style=for-the-badge&logo=Google%20Translate)](README-VI.md)
 ---
 # Extension LoiNguyen_Helper
 
+## Overview
+Extension LoiNguyen_Helper is a versatile tool designed to assist with managing proxy settings and user agents directly within the `background.js` file or during runtime using JavaScript commands. This tool supports automation using Selenium with both C# and Python.
 
-## Tổng Quan
-Extension LoiNguyen_Helper là một công cụ đa năng được thiết kế để hỗ trợ quản lý cài đặt proxy và user agent trực tiếp trong tệp `background.js` hoặc trong trong quá trình sử dụng bằng cách sử dụng các lệnh JavaScript. Công cụ này hỗ trợ tự động hóa bằng Selenium với cả C# và Python.
+## Features
+- Change proxy settings directly within `background.js`.
+- Modify proxy settings during runtime.
+- Enable or disable proxy using JavaScript commands.
+- Update User-Agent and Proxy settings dynamically.
 
-## Tính Năng
-- Thay đổi cài đặt proxy trực tiếp trong `background.js`.
-- Thay đổi cài đặt proxy trong trong quá trình sử dụng.
-- Bật hoặc tắt proxy bằng các lệnh JavaScript.
-- Cập nhật User-Agent và cài đặt Proxy động.
-- Vô hiệu hóa Web RTC
+## Usage
 
-## Sử Dụng
+### Change Proxy Settings in `background.js`
+You can directly modify the proxy settings within the `background.js` file.
 
-### Thay Đổi Cài Đặt Proxy trong `background.js`
-Bạn có thể thay đổi trực tiếp cài đặt proxy trong tệp `background.js`.
+### Change Proxy Settings During Runtime
+You can adjust the proxy settings while the extension is running using the following JavaScript commands:
 
-### Thay Đổi Cài Đặt Proxy Trong trong quá trình sử dụng
-Bạn có thể điều chỉnh cài đặt proxy khi tiện ích mở rộng đang chạy bằng các lệnh JavaScript sau:
-
-#### Bật/Tắt Proxy
-Để tắt proxy, sử dụng:
+#### Enable/Disable Proxy
+To disable the proxy, use:
 ```js
 localStorage.setItem('StopProxy', 'true');
 ```
 
-Để bật proxy, sử dụng:
+To enable the proxy, use:
 ```js
 localStorage.setItem('StopProxy', 'false');
 ```
 
-#### Thay Đổi UserAgent
-Để thay đổi UserAgent, sử dụng:
+#### Change UserAgent
+To change the UserAgent, use:
 ```js
 localStorage.setItem('UserAgent', 'NEW_USERAGENT');
 ```
 
-Để Xóa UserAgent, sử dụng:
-```js
-localStorage.setItem('UserAgent', '');
-```
-
-#### Thay Đổi Proxy
-Để thay đổi Proxy, sử dụng:
+#### Change Proxy
+To change the Proxy, use:
 ```js
 localStorage.setItem('SetProxy', 'NEW_PROXY');
 ```
 
-## Tự Động Hóa với Selenium
+## Automation with Selenium
 ---
 ### Selenium C#
-Sử dụng đoạn mã C# sau để tương tác với tiện ích mở rộng:
+Use the following C# snippet to interact with the extension:
 ```csharp
 using OpenQA.Selenium;
 using OpenQA.Selenium.Chrome;
@@ -61,78 +54,63 @@ class Program
 {
     static void Main()
     {
-        // Khởi tạo Chrome driver
+        // Initialize the Chrome driver
         IWebDriver driver = new ChromeDriver();
 
-        // Điều hướng đến trang tiện ích mở rộng hoặc bất kỳ trang nào mà tiện ích mở rộng đang hoạt động
+        // Navigate to the extension page or any page where the extension is active
         driver.Navigate().GoToUrl("chrome-extension://your-extension-id/popup.html");
 
-        // Tắt proxy
+        // Disable the proxy
         ((IJavaScriptExecutor)driver).ExecuteScript("localStorage.setItem('StopProxy', 'true');");
 
-        // Bật proxy
+        // Enable the proxy
         ((IJavaScriptExecutor)driver).ExecuteScript("localStorage.setItem('StopProxy', 'false');");
 
-        // Thay đổi UserAgent
+        // Change UserAgent
         ((IJavaScriptExecutor)driver).ExecuteScript("localStorage.setItem('UserAgent', 'NEW_USERAGENT');");
 
-        // UserAgent Mặc định
-        ((IJavaScriptExecutor)driver).ExecuteScript("localStorage.setItem('UserAgent', '');");
-
-        // Thay đổi Proxy
+        // Change Proxy
         ((IJavaScriptExecutor)driver).ExecuteScript("localStorage.setItem('SetProxy', 'NEW_PROXY');");
 
-        // Đóng trình duyệt
+        // Close the browser
         driver.Quit();
     }
 }
 ```
 ---
 ### Selenium Python
-Sử dụng đoạn mã Python sau để tương tác với tiện ích mở rộng:
+Use the following Python snippet to interact with the extension:
 ```python
 from selenium import webdriver
 
-# Khởi tạo Chrome driver
+# Initialize the Chrome driver
 driver = webdriver.Chrome()
 
-# Điều hướng đến trang tiện ích mở rộng hoặc bất kỳ trang nào mà tiện ích mở rộng đang hoạt động
+# Navigate to the extension page or any page where the extension is active
 driver.get("chrome-extension://your-extension-id/popup.html")
 
-# Tắt proxy
+# Disable the proxy
 driver.execute_script("localStorage.setItem('StopProxy', 'true');")
 
-# Bật proxy
+# Enable the proxy
 driver.execute_script("localStorage.setItem('StopProxy', 'false');")
 
-# Thay đổi UserAgent
+# Change UserAgent
 driver.execute_script("localStorage.setItem('UserAgent', 'NEW_USERAGENT');")
 
-# UserAgent Mặc định
-driver.execute_script("localStorage.setItem('UserAgent', '');")
-
-# Thay đổi Proxy
+# Change Proxy
 driver.execute_script("localStorage.setItem('SetProxy', 'NEW_PROXY');")
 
-# Đóng trình duyệt
+# Close the browser
 driver.quit()
 ```
 ---
-## 📌 **Liên Hệ**
 
-Nếu bạn gặp phải bất kỳ vấn đề nào hoặc muốn đóng góp vào dự án, bạn có thể liên hệ với tôi qua:
+## 📌 **Contact**
 
-- **SĐT**: 0963 159 294
+If you encounter any problems or want to contribute to the project, you can contact me via:
+
+- **Phone**: 0963 159 294
 - **Facebook**: [Lowji194](https://www.facebook.com/Lowji194/)
 
 ---
-
----
-
-## ☕ Buy me a coffee
-
-Nếu dự án này hữu ích với bạn, hãy mời mình một ly cà phê để ủng hộ việc duy trì và phát triển dự án. Cảm ơn bạn!
-
-<p align="center">
-  <a href="https://raw.githubusercontent.com/lowji194/lowji194/main/assets/donate-qr.svg"><img src="https://raw.githubusercontent.com/lowji194/lowji194/main/assets/donate-qr.svg" width="300" alt="Donate — scan the QR code"></a>
-</p>
