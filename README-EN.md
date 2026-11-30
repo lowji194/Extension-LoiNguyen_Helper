@@ -50,6 +50,28 @@ For a more recent extension with a dedicated configuration interface, see [Proxy
 - **Settings do not apply:** inspect the extension service worker and check for browser policies or conflicting extensions.
 - **Unexpected network behavior:** disable the extension and restore normal browser network settings.
 
+## Original configuration model
+
+The original Vietnamese documentation describes both static settings in background.js and runtime settings through a content-script integration. These settings were intended for authorized browser and Selenium tests:
+
+| Setting | Original purpose |
+| --- | --- |
+| StopProxy | Toggle use of the configured proxy |
+| UserAgent | Set or clear a User-Agent override |
+| SetProxy | Update the configured proxy |
+
+The source archive does not contain popup.html, so the old Selenium snippets navigating to that URL are not valid for the current package. The extension uses a background service worker and content script instead.
+
+### Testing with Selenium
+
+The original project targets both Selenium C# and Selenium Python. Create an isolated test profile, load the inspected extension source, and verify behavior on an authorized test page using your own proxy configuration. Do not use normal browsing profiles or production credentials. The old sample scripts remain in the Vietnamese documentation for reference, but require review before use.
+
+### Manifest permissions
+
+The packaged manifest is version 3, extension version 1.0. Permissions include storage, webRequest, webRequestAuthProvider, proxy, tabs, scripting, alarms and privacy, plus broad host access. It declares background.js as the service worker and content.js as a content script.
+
+The broad permission set means the package should be reviewed before installation. Browser policies and Chromium changes can affect proxy and User-Agent handling.
+
 ## Support and licensing
 
 Report issues with browser version, extension version and sanitized logs. Do not include proxy passwords or other credentials.
@@ -57,3 +79,9 @@ Report issues with browser version, extension version and sanitized logs. Do not
 No standalone license is included. Contact the maintainer before redistributing the package.
 
 Maintained by [lowji194](https://theloi.io.vn).
+
+## Support the project
+
+If this project is useful, consider starring the repository, reporting issues or supporting ongoing development.
+
+<p align="center"><a href="https://theloi.io.vn"><img src="https://raw.githubusercontent.com/lowji194/lowji194/main/assets/donate-qr.svg" alt="Support the maintainer" width="240"></a></p>
